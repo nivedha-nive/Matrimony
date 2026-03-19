@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mangal – Matrimony</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #fff8f2;
+    color: #2d2013;
+  }
+
+  /* NAV */
+  nav {
+    background: #fff;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #f0e6d8;
+    position: sticky; top: 0; z-index: 10;
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: #b5451b;
+  }
+  .nav-links { display: flex; gap: 1.5rem; align-items: center; }
+  .nav-links a {
+    text-decoration: none;
+    font-size: .88rem;
+    color: #6b5744;
+    font-weight: 600;
+  }
+  .nav-links a.btn {
+    background: #b5451b;
+    color: #fff;
+    padding: .45rem 1.2rem;
+    border-radius: 20px;
+  }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    padding: 4rem 1.5rem 3rem;
+    background: linear-gradient(160deg, #fff4ed 0%, #fff8f2 100%);
+  }
+  .hero-tag {
+    display: inline-block;
+    background: #fde8dc;
+    color: #b5451b;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: .3rem .9rem;
+    border-radius: 20px;
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    color: #2d2013;
+    line-height: 1.25;
+    margin-bottom: .9rem;
+  }
+  .hero h1 em { font-style: italic; color: #b5451b; }
+  .hero p {
+    color: #7a5c44;
+    font-size: .97rem;
+    max-width: 440px;
+    margin: 0 auto 2rem;
+    line-height: 1.7;
+  }
+  .hero-btns { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; }
+  .btn-red {
+    background: #b5451b;
+    color: #fff;
+    border: none;
+    padding: .75rem 2rem;
+    border-radius: 24px;
+    font-family: 'Nunito', sans-serif;
+    font-size: .9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .btn-red:hover { background: #932f0e; }
+  .btn-ghost {
+    background: transparent;
+    color: #b5451b;
+    border: 1.5px solid #b5451b;
+    padding: .75rem 2rem;
+    border-radius: 24px;
+    font-family: 'Nunito', sans-serif;
+    font-size: .9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+  }
+  .btn-ghost:hover { background: #b5451b; color: #fff; }
+
+  /* STATS BAR */
+  .stats {
+    background: #b5451b;
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    padding: 1.4rem 2rem;
+    flex-wrap: wrap;
+  }
+  .stat {
+    text-align: center;
+    padding: .4rem 2.5rem;
+    border-right: 1px solid rgba(255,255,255,.2);
+    color: #fff;
+  }
+  .stat:last-child { border-right: none; }
+  .stat-n {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    display: block;
+  }
+  .stat-l { font-size: .74rem; opacity: .8; letter-spacing: .06em; }
+
+  /* SEARCH */
+  .search-box {
+    background: #fff;
+    max-width: 780px;
+    margin: 2.5rem auto;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(181,69,27,.1);
+    padding: 1.8rem 2rem;
+  }
+  .search-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: #2d2013;
+    margin-bottom: 1.2rem;
+    text-align: center;
+  }
+  .search-row {
+    display: flex;
+    gap: .8rem;
+    flex-wrap: wrap;
+  }
+  .search-row select, .search-row input {
+    flex: 1 1 140px;
+    border: 1.5px solid #f0e6d8;
+    border-radius: 8px;
+    padding: .6rem .9rem;
+    font-family: 'Nunito', sans-serif;
+    font-size: .88rem;
+    color: #2d2013;
+    background: #fff;
+    outline: none;
+    transition: border-color .2s;
+  }
+  .search-row select:focus, .search-row input:focus { border-color: #b5451b; }
+  .search-row .btn-red { flex: 0 0 auto; border-radius: 8px; padding: .6rem 1.8rem; }
+
+  /* PROFILES */
+  .section { padding: 2.5rem 1.5rem; max-width: 1100px; margin: 0 auto; }
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.4rem;
+  }
+  .section-head h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: #2d2013;
+  }
+  .section-head h2 em { font-style: italic; color: #b5451b; }
+  .see-all {
+    font-size: .84rem;
+    color: #b5451b;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 1.2rem;
+  }
+  .card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,.06);
+    transition: box-shadow .25s, transform .2s;
+    cursor: pointer;
+  }
+  .card:hover { box-shadow: 0 8px 24px rgba(181,69,27,.15); transform: translateY(-3px); }
+  .card-img {
+    height: 200px;
+    overflow: hidden;
+    position: relative;
+  }
+  .card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+  .card:hover .card-img img { transform: scale(1.05); }
+  .card-badge {
+    position: absolute;
+    top: .6rem; right: .6rem;
+    background: #b5451b;
+    color: #fff;
+    font-size: .62rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    padding: .2rem .5rem;
+    border-radius: 4px;
+    text-transform: uppercase;
+  }
+  .card-body { padding: 1rem; }
+  .card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #2d2013;
+    margin-bottom: .2rem;
+  }
+  .card-info { font-size: .8rem; color: #9a7a62; line-height: 1.5; margin-bottom: .8rem; }
+  .card-btn {
+    width: 100%;
+    background: #fde8dc;
+    color: #b5451b;
+    border: none;
+    padding: .5rem;
+    border-radius: 8px;
+    font-family: 'Nunito', sans-serif;
+    font-size: .82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .card-btn:hover { background: #b5451b; color: #fff; }
+
+  /* STEPS */
+  .steps-section { background: #fff; padding: 3rem 1.5rem; }
+  .steps-inner { max-width: 900px; margin: 0 auto; }
+  .steps-inner h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    text-align: center;
+    color: #2d2013;
+    margin-bottom: 2rem;
+  }
+  .steps-inner h2 em { color: #b5451b; font-style: italic; }
+  .steps-row {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .step {
+    flex: 1 1 180px;
+    max-width: 200px;
+    text-align: center;
+    padding: 1.5rem 1rem;
+    background: #fff8f2;
+    border-radius: 12px;
+  }
+  .step-icon { font-size: 2rem; margin-bottom: .7rem; }
+  .step-title { font-weight: 700; font-size: .95rem; color: #2d2013; margin-bottom: .4rem; }
+  .step-desc { font-size: .8rem; color: #9a7a62; line-height: 1.6; }
+
+  /* PRICING */
+  .pricing-section { padding: 3rem 1.5rem; max-width: 820px; margin: 0 auto; }
+  .pricing-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    text-align: center;
+    color: #2d2013;
+    margin-bottom: 2rem;
+  }
+  .pricing-section h2 em { color: #b5451b; font-style: italic; }
+  .plan-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+  .plan {
+    background: #fff;
+    border: 1.5px solid #f0e6d8;
+    border-radius: 12px;
+    padding: 1.8rem 1.4rem;
+    text-align: center;
+    position: relative;
+  }
+  .plan.best {
+    border-color: #b5451b;
+    background: #b5451b;
+    color: #fff;
+  }
+  .best-tag {
+    position: absolute;
+    top: -12px; left: 50%; transform: translateX(-50%);
+    background: #f7a97c;
+    color: #2d2013;
+    font-size: .65rem;
+    font-weight: 800;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: .2rem .7rem;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .plan-name { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; margin-bottom: .5rem; color: #b5451b; }
+  .plan.best .plan-name { color: rgba(255,255,255,.7); }
+  .plan-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #2d2013;
+    margin-bottom: .2rem;
+  }
+  .plan.best .plan-price { color: #fff; }
+  .plan-dur { font-size: .78rem; color: #9a7a62; margin-bottom: 1.2rem; }
+  .plan.best .plan-dur { color: rgba(255,255,255,.6); }
+  .plan-feats { list-style: none; margin-bottom: 1.4rem; }
+  .plan-feats li { font-size: .82rem; color: #7a5c44; padding: .35rem 0; border-bottom: 1px solid #f5ede4; }
+  .plan.best .plan-feats li { color: rgba(255,255,255,.8); border-color: rgba(255,255,255,.15); }
+  .plan-feats li:last-child { border: none; }
+  .plan-cta {
+    width: 100%;
+    padding: .65rem;
+    border-radius: 8px;
+    font-family: 'Nunito', sans-serif;
+    font-size: .85rem;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1.5px solid #b5451b;
+    background: transparent;
+    color: #b5451b;
+    transition: all .2s;
+  }
+  .plan-cta:hover { background: #b5451b; color: #fff; }
+  .plan.best .plan-cta { background: #fff; border-color: #fff; color: #b5451b; }
+  .plan.best .plan-cta:hover { background: #f5ede4; }
+
+  /* FOOTER */
+  footer {
+    background: #2d2013;
+    color: rgba(255,255,255,.55);
+    text-align: center;
+    padding: 2rem 1.5rem;
+    font-size: .82rem;
+    line-height: 2;
+  }
+  footer a { color: rgba(255,255,255,.4); text-decoration: none; margin: 0 .6rem; }
+  footer .logo { color: #f7a97c; font-family: 'Playfair Display', serif; font-size: 1.2rem; display: block; margin-bottom: .4rem; }
+
+  @media (max-width: 600px) {
+    .plan-row { grid-template-columns: 1fr; }
+    .stat { padding: .4rem 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Mangal 💍</div>
+  <div class="nav-links">
+    <a href="#">Browse</a>
+    <a href="#">Plans</a>
+    <a href="#">Login</a>
+    <a href="#" class="btn">Register Free</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <span class="hero-tag">✦ India's Trusted Matrimony</span>
+  <h1>Find Your <em>Perfect</em><br>Life Partner</h1>
+  <p>Thousands of verified profiles across communities. Simple, safe, and heartfelt matchmaking.</p>
+  <div class="hero-btns">
+    <button class="btn-red">Create Free Profile</button>
+    <button class="btn-ghost">Browse Matches</button>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><span class="stat-n">4.8L+</span><span class="stat-l">Profiles</span></div>
+  <div class="stat"><span class="stat-n">38K+</span><span class="stat-l">Marriages</span></div>
+  <div class="stat"><span class="stat-n">22+</span><span class="stat-l">Communities</span></div>
+  <div class="stat"><span class="stat-n">100%</span><span class="stat-l">Verified</span></div>
+</div>
+
+<!-- SEARCH -->
+<div style="background:#fff8f2; padding: 0 1rem;">
+  <div class="search-box">
+    <h3>🔍 Find Your Match</h3>
+    <div class="search-row">
+      <select>
+        <option>Looking for Bride</option>
+        <option>Looking for Groom</option>
+      </select>
+      <select>
+        <option>Age: 22–28</option>
+        <option>Age: 25–32</option>
+        <option>Age: 28–35</option>
+      </select>
+      <select>
+        <option>Religion: Hindu</option>
+        <option>Religion: Muslim</option>
+        <option>Religion: Christian</option>
+        <option>Religion: Sikh</option>
+      </select>
+      <input type="text" placeholder="City (e.g. Chennai)">
+      <button class="btn-red">Search</button>
+    </div>
+  </div>
+</div>
+
+<!-- PROFILES -->
+<div class="section">
+  <div class="section-head">
+    <h2>Recent <em>Profiles</em></h2>
+    <a class="see-all">View All →</a>
+  </div>
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=400&q=80" alt="">
+        <span class="card-badge">Verified</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Priya R.</div>
+        <div class="card-info">26 yrs · Software Engineer<br>Chennai, Tamil Nadu</div>
+        <button class="card-btn">Send Interest</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1520813792240-56fc4a3765a7?w=400&q=80" alt="">
+        <span class="card-badge">Premium</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Ananya M.</div>
+        <div class="card-info">28 yrs · Doctor<br>Kochi, Kerala</div>
+        <button class="card-btn">Send Interest</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=400&q=80" alt="">
+        <span class="card-badge">New</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Divya K.</div>
+        <div class="card-info">24 yrs · CA, Finance<br>Bengaluru, Karnataka</div>
+        <button class="card-btn">Send Interest</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&q=80" alt="">
+        <span class="card-badge">Verified</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Meera S.</div>
+        <div class="card-info">27 yrs · MBA Marketing<br>Mumbai, Maharashtra</div>
+        <button class="card-btn">Send Interest</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="steps-section">
+  <div class="steps-inner">
+    <h2>How It <em>Works</em></h2>
+    <div class="steps-row">
+      <div class="step">
+        <div class="step-icon">📋</div>
+        <div class="step-title">Register Free</div>
+        <div class="step-desc">Create your profile in minutes with basic details.</div>
+      </div>
+      <div class="step">
+        <div class="step-icon">🔍</div>
+        <div class="step-title">Browse Matches</div>
+        <div class="step-desc">Find compatible profiles curated for you.</div>
+      </div>
+      <div class="step">
+        <div class="step-icon">💌</div>
+        <div class="step-title">Send Interest</div>
+        <div class="step-desc">Connect and chat once both sides accept.</div>
+      </div>
+      <div class="step">
+        <div class="step-icon">💍</div>
+        <div class="step-title">Get Married</div>
+        <div class="step-desc">Meet the family and begin your journey.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRICING -->
+<div class="pricing-section">
+  <h2>Simple <em>Plans</em></h2>
+  <div class="plan-row">
+    <div class="plan">
+      <div class="plan-name">Free</div>
+      <div class="plan-price">₹0</div>
+      <div class="plan-dur">Forever</div>
+      <ul class="plan-feats">
+        <li>Create profile</li>
+        <li>Browse profiles</li>
+        <li>5 interests/day</li>
+        <li>Basic filters</li>
+      </ul>
+      <button class="plan-cta">Get Started</button>
+    </div>
+    <div class="plan best">
+      <span class="best-tag">⭐ Most Popular</span>
+      <div class="plan-name">Gold</div>
+      <div class="plan-price">₹1,499</div>
+      <div class="plan-dur">3 months</div>
+      <ul class="plan-feats">
+        <li>Unlimited interests</li>
+        <li>Direct messaging</li>
+        <li>View contacts</li>
+        <li>Advanced filters</li>
+        <li>Priority support</li>
+      </ul>
+      <button class="plan-cta">Choose Gold</button>
+    </div>
+    <div class="plan">
+      <div class="plan-name">Platinum</div>
+      <div class="plan-price">₹3,999</div>
+      <div class="plan-dur">6 months</div>
+      <ul class="plan-feats">
+        <li>All Gold features</li>
+        <li>Dedicated matchmaker</li>
+        <li>Horoscope matching</li>
+        <li>Background check</li>
+      </ul>
+      <button class="plan-cta">Choose Platinum</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span class="logo">Mangal 💍</span>
+  <div>
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+    <a href="#">Help</a>
+    <a href="#">Contact</a>
+  </div>
+  <div style="margin-top:.5rem">© 2025 Mangal Matrimony. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
